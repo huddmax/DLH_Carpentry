@@ -1,245 +1,341 @@
 "use client";
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-const ideas = [
-  [
-    "deck",
-    "Outdoor living",
-    "A timber deck and pergola overlooking a native garden",
-    "Wide steps connect the deck to the garden, while overhead battens filter the afternoon sun.",
-  ],
-  [
-    "stairs",
-    "Interior details",
-    "Oak stairs with a vertical timber screen",
-    "A slatted screen lets light through the stairwell and echoes the grain of the treads.",
-  ],
-  [
-    "entry",
-    "Exterior finishes",
-    "Timber-clad entrance framed by gum trees",
-    "Vertical boards wrap around the entry, with dark trim framing the front door.",
-  ],
+const links = ["Services", "Our Work", "About", "Contact"];
+// Proposed categories and wording awaiting business approval.
+const services = [
+  {
+    title: "Renovations",
+    type: "Renovation",
+    icon: "M2 11 12 3l10 8M5 10v11h14V10M10 21v-7h4v7",
+  },
+  {
+    title: "Decks & Outdoor Living",
+    type: "Deck or outdoor living",
+    icon: "M2 4h20M4 4v16m16 0V4M2 15h20v3H2zM8 4v11m4-11v11m4-11v11",
+  },
+  {
+    title: "General Carpentry",
+    type: "General carpentry",
+    icon: "M3 3h5v13h13v5H3zM3 7h2m-2 4h2m-2 4h2m3 6v-2m4 2v-2m4 2v-2",
+  },
+  {
+    title: "Repairs & Maintenance",
+    type: "Repair or maintenance",
+    icon: "M14 3a6 6 0 0 0-5 8L3 17a2.8 2.8 0 0 0 4 4l6-6a6 6 0 0 0 8-7l-4 4-4-4 4-5z",
+  },
+  {
+    title: "Emergency Repairs",
+    type: "Emergency repair",
+    icon: "M3 21h18M5 18v-5a7 7 0 0 1 14 0v5zM12 1v2M3 5l2 2m16-2-2 2M9 13q0-3 3-4",
+    note: "Urgent carpentry repairs and make-safe work, subject to availability.",
+  },
+  {
+    title: "Other Projects",
+    type: "Other",
+    icon: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 17.5h7m-3.5-3.5v7",
+  },
 ];
-function Arrow({ direction = 0 }) {
+// Replace image paths, titles, alt text and categories with approved project details.
+const projects = [
+  {
+    image: "/deck.webp",
+    title: "Timber deck and pergola",
+    category: "Decks",
+    alt: "Timber steps leading from a garden to a covered deck",
+  },
+  {
+    image: "/entry.webp",
+    title: "Front entry",
+    category: "Renovations",
+    alt: "Entrance with vertical timber cladding",
+  },
+  {
+    image: "/stairs.webp",
+    title: "Oak staircase",
+    category: "Carpentry",
+    alt: "Timber stairs alongside a slatted screen",
+  },
+];
+function Icon({ path = "M4 12h16m-7-7 7 7-7 7" }: { path?: string }) {
   return (
     <svg
+      aria-hidden="true"
       width="21"
       height="21"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.8"
-      style={{ transform: "rotate(" + direction + "deg)" }}
-      aria-hidden
+      strokeLinecap="round"
+      strokeLinejoin="round"
     >
-      <path d="M3 12h18m-8-8 8 8-8 8" />
+      <path d={path} />
     </svg>
   );
 }
-function Brief() {
-  const ref = useRef<HTMLDialogElement>(null);
-  const [area, setArea] = useState("");
-  const [goal, setGoal] = useState("");
-  const [done, setDone] = useState(false);
+function Quote() {
   return (
-    <>
-      <button className="cta" onClick={() => ref.current?.showModal()}>
-        Get a quote <Arrow direction={-45} />
+    <a className="cta" href="#contact">
+      Get a Quote <Icon />
+    </a>
+  );
+}
+function Header() {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const menu = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    function update() {
+      setScrolled(window.scrollY > 3);
+    }
+    update();
+    window.addEventListener("scroll", update);
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+  return (
+    <header
+      className={scrolled ? "scrolled" : ""}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={(e) => {
+        if (open && e.key === "Escape") {
+          setOpen(false);
+          menu.current?.focus();
+        }
+      }}
+      onClick={(e) => {
+        if (e.target instanceof Element && e.target.closest("a"))
+          setOpen(false);
+      }}
+    >
+      <a href="#home">
+        <Image
+          width={420}
+          height={280}
+          src="/brand/logo.webp"
+          alt="DLH Carpentry"
+          unoptimized
+          preload
+        />
+      </a>
+      <button
+        className="menu"
+        ref={menu}
+        aria-controls="navigation"
+        aria-expanded={open}
+        aria-label={open ? "Close menu" : "Open menu"}
+        onClick={() => setOpen(!open)}
+      >
+        <Icon
+          path={open ? "M4 4l16 16M4 20 20 4" : "M2 5h20M2 12h20M2 19h20"}
+        />
       </button>
-      <dialog ref={ref} aria-label="Quote planner">
-        <button
-          className="absolute right-5 top-3 text-3xl"
-          aria-label="Close"
-          onClick={() => ref.current?.close()}
-        >
-          ×
-        </button>
-        <small>Prototype only</small>
-        <h2>{done ? "Your project brief" : "Plan your quote"}</h2>
-        <p>Quote requests are not open yet. Nothing is saved or sent.</p>
-        {done ? (
-          <>
-            <p className="my-6 font-bold">
-              I’d like to discuss {area.toLowerCase()} with a focus on{" "}
-              {goal.toLowerCase()}.
-            </p>
-            <button className="cta" onClick={() => setDone(false)}>
-              Edit brief
-            </button>
-          </>
-        ) : (
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              setDone(true);
-            }}
+      <nav id="navigation" className={open ? "open" : ""}>
+        {links.map((label) => (
+          <a
+            key={label}
+            href={"#" + (label === "Our Work" ? "work" : label.toLowerCase())}
           >
-            <label>
-              What are you planning?
-              <select
-                required
-                value={area}
-                onChange={(e) => setArea(e.target.value)}
-              >
-                <option value="">Choose a space</option>
-                <option>An outdoor space</option>
-                <option>An interior space</option>
-                <option>A home exterior</option>
-              </select>
-            </label>
-            <label>
-              What matters most?
-              <select
-                required
-                value={goal}
-                onChange={(e) => setGoal(e.target.value)}
-              >
-                <option value="">Choose a priority</option>
-                <option>Durability</option>
-                <option>Natural finishes</option>
-                <option>Ease of maintenance</option>
-              </select>
-            </label>
-            <button className="cta">
-              Preview brief <Arrow />
+            {label}
+          </a>
+        ))}
+        <Quote />
+      </nav>
+      <Quote />
+    </header>
+  );
+}
+function Work() {
+  const [filter, setFilter] = useState("All");
+  return (
+    <section id="work">
+      <h2>Our Work</h2>
+      <p>
+        These AI-generated images are placeholders. They don’t show completed
+        DLH projects.
+      </p>
+      <div className="filters flex flex-wrap gap-2 my-7">
+        {["All", ...new Set(projects.map((project) => project.category))].map(
+          (category) => (
+            <button
+              key={category}
+              aria-pressed={filter === category}
+              onClick={() => setFilter(category)}
+            >
+              {category}
             </button>
-          </form>
+          ),
         )}
-      </dialog>
-    </>
+      </div>
+      <div aria-live="polite" className="grid gap-6 md:grid-cols-3">
+        {projects
+          .filter((project) => filter === "All" || project.category === filter)
+          .map((project) => (
+            <figure key={project.image}>
+              <div className="relative aspect-[5/4]">
+                <Image
+                  src={project.image}
+                  alt={project.alt}
+                  fill
+                  sizes="(min-width:768px) 30vw, 92vw"
+                  className="object-cover"
+                />
+                <span className="tag">Concept image</span>
+              </div>
+              <figcaption className="mt-3 text-xl font-extrabold">
+                {project.title}
+              </figcaption>
+            </figure>
+          ))}
+      </div>
+    </section>
   );
 }
 export default function Home() {
-  const [slide, show] = useState(0);
-  const [menu, toggle] = useState(false);
-  const [id, title, alt] = ideas[slide];
+  const [type, setType] = useState("");
+  const [demo, setDemo] = useState(false);
   return (
     <div id="home">
-      <header
-        onKeyDown={(e) => {
-          if (e.key === "Escape") toggle(false);
-        }}
-      >
-        <a href="#home" onClick={() => toggle(false)}>
-          <Image
-            width={128}
-            height={85}
-            src="/brand/logo.webp"
-            alt="DLH Carpentry"
-            unoptimized
-          />
-        </a>
-        <nav
-          id="navigation"
-          className={menu ? "open" : ""}
-          onClick={() => toggle(false)}
-        >
-          <a href="#home">Home</a>
-          <a href="#inspiration">Inspiration</a>
-          <a href="#about">About DLH</a>
-        </nav>
-        <Brief />
-        <button
-          className="menu"
-          aria-label="Menu"
-          aria-controls="navigation"
-          aria-expanded={menu}
-          onClick={() => toggle(!menu)}
-        >
-          {menu ? "×" : "☰"}
-        </button>
-      </header>
+      <Header />
       <main>
         <section className="hero">
           <Image
-            src={"/" + id + ".webp"}
-            alt={alt}
+            src="/carpentry.webp"
+            alt="Carpenter fixing a timber decking board"
             fill
             preload
             unoptimized
             className="object-cover"
           />
           <div className="relative">
-            <small>DLH Carpentry</small>
+            <div className="brand">DLH Carpentry</div>
             <h1>
-              Carpentry for
+              Carpentry &amp;
               <br />
-              Australian living<span>.</span>
+              Renovations<span>.</span>
             </h1>
-            <div className="flex flex-wrap items-center gap-6 sm:gap-9">
-              <Brief />
-              <a className="link" href="#inspiration">
-                Explore ideas <Arrow direction={90} />
+            <div className="actions flex flex-wrap gap-3">
+              <Quote />
+              <a className="cta secondary" href="#work">
+                View Our Work
               </a>
             </div>
           </div>
-          <div className="bar">
-            <div className="count">
-              0{slide + 1}
-              <div>
-                <i
-                  style={{ width: ((slide + 1) * 100) / ideas.length + "%" }}
-                />
-              </div>
-              03
-            </div>
-            <div aria-live="polite" className="caption">
-              {title} · AI concept
-            </div>
-            {[-1, 1].map((n) => (
-              <button
-                key={n}
-                aria-label={n < 0 ? "Previous concept" : "Next concept"}
-                onClick={() => show((slide + n + ideas.length) % ideas.length)}
+          <span className="tag">Concept image</span>
+        </section>
+        <section id="services">
+          <h2>Our Services</h2>
+          <p>Proposed services are subject to confirmation by DLH Carpentry.</p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-8">
+            {services.map((service) => (
+              <a
+                key={service.type}
+                className={service.note ? "service urgent" : "service"}
+                href="#contact"
+                onClick={() => {
+                  setType(service.type);
+                  setDemo(false);
+                }}
               >
-                <Arrow direction={n < 0 ? 180 : 0} />
-              </button>
+                <Icon path={service.icon} />
+                <div>
+                  {service.title}
+                  {service.note && <p>{service.note}</p>}
+                </div>
+                <Icon />
+              </a>
             ))}
           </div>
         </section>
-        <section id="inspiration">
-          <small>Design inspiration</small>
-          <h2>Timber in focus</h2>
-          <p>
-            These AI-generated concepts illustrate design ideas only. They do
-            not show DLH projects or confirmed services.
-          </p>
-          <div className="grid md:grid-cols-3 gap-8 mt-9">
-            {ideas.map(([key, name, description, detail]) => (
-              <details key={key}>
-                <summary>
-                  <Image
-                    src={"/" + key + ".webp"}
-                    alt={description}
-                    width={600}
-                    height={420}
-                    className="w-full aspect-[1.45] object-cover mb-4"
-                  />
-                  {name}
-                </summary>
-                <p>{detail}</p>
-              </details>
-            ))}
-          </div>
-        </section>
+        <Work />
         <section id="about">
-          <small>About DLH</small>
-          <h2>DLH Carpentry</h2>
+          <h2>About DLH</h2>
           <p>
-            This prototype for an Australian carpentry business explores how
-            timber can shape everyday spaces. Services, project photos and
-            contact details are awaiting confirmation.
+            DLH Carpentry is an Australian carpentry business. This website is a
+            prototype. We’ll add the story behind DLH and photos of real
+            projects once approved.
           </p>
-          <Brief />
+        </section>
+        <section
+          id="contact"
+          className="grid lg:grid-cols-[2fr_3fr] gap-8 lg:gap-20"
+        >
+          <div>
+            <h2>Let’s talk about your project.</h2>
+            <p>
+              Describe the job, where it’s located and what needs fixing or
+              building.
+            </p>
+            <p className="mt-5">
+              <strong>Demo only.</strong> Use sample details. Nothing is sent or
+              saved. This form can’t arrange urgent help.
+            </p>
+            {/* Add confirmed business contact details here. */}
+          </div>
+          <form
+            autoComplete="off"
+            className="grid sm:grid-cols-2 gap-5"
+            onChange={() => setDemo(false)}
+            onSubmit={(e) => {
+              e.preventDefault();
+              setDemo(true);
+            }}
+          >
+            <label>
+              Name
+              <input required />
+            </label>
+            <label>
+              Email
+              <input type="email" required />
+            </label>
+            <label>
+              Phone
+              <input type="tel" required />
+            </label>
+            <label>
+              Suburb or postcode
+              <input required />
+            </label>
+            <label className="sm:col-span-2">
+              Project type
+              <select
+                required
+                value={type}
+                onChange={(e) => setType(e.target.value)}
+              >
+                <option value="">Select a project type</option>
+                {services.map((service) => (
+                  <option key={service.type}>{service.type}</option>
+                ))}
+              </select>
+            </label>
+            <label className="sm:col-span-2">
+              Project details
+              <textarea required rows={4} />
+            </label>
+            <div className="sm:col-span-2">
+              <button className="cta">
+                Try demo form <Icon />
+              </button>
+              <div role="status">
+                {demo && (
+                  <p className="mt-4 font-bold">
+                    Demo only. Your quote request hasn’t been sent. No details
+                    have been saved.
+                  </p>
+                )}
+              </div>
+            </div>
+          </form>
         </section>
       </main>
-      <footer className="flex justify-between">
-        DLH Carpentry · Prototype
-        <a href="#home" className="link">
-          Back to top <Arrow direction={-90} />
-        </a>
+      <footer className="flex flex-wrap items-center justify-between gap-5">
+        <strong>DLH Carpentry · Prototype</strong>
+        <a href="#home">Back to top ↑</a>
       </footer>
     </div>
   );
