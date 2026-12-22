@@ -1,1 +1,27 @@
-Testing ideias to create a website for this business, it's not the real site yet!
+DLH Carpentry
+=============
+
+Protótipo local em inglês australiano, com Next.js App Router, TypeScript e Tailwind CSS.
+A identidade visual aguarda aprovação. O site solicita aos buscadores que não o indexem.
+
+Desenvolvimento (Node.js 24 e npm)
+-----------------------------------
+npm ci
+npm run dev
+
+Abra http://localhost:3000. Para validar, execute npm run lint, npm run typecheck
+e npm run build. Após o build, npm start serve a versão de produção localmente.
+
+Verificação manual
+-------------------
+Teste o menu em telas estreitas, avance e volte na galeria e expanda os detalhes.
+Em Get a quote, tente avançar sem preencher as opções. Depois selecione as duas
+opções, confira o resumo, edite e feche com Escape. O simulador não envia
+nem persiste dados.
+
+Conteúdo
+---------
+O PNG original em public/brand foi preservado. logo.webp é uma cópia otimizada.
+deck.webp, stairs.webp e entry.webp são ilustrações geradas por IA para este
+protótipo. Antes de publicar, confirme serviços, fotos autorizadas, contatos,
+identidade, hospedagem e autorização da empresa.
