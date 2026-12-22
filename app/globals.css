@@ -5,7 +5,8 @@
   --red: #ab3823;
   --pad: max(5.6vw, (100vw - 1380px)/2);
   --bar: 106px;
-  scroll-padding-top: calc(var(--bar) + 10px);
+  --compact-bar: 76px;
+  scroll-padding-top: calc(var(--compact-bar) + 10px);
 }
 body {
   color: var(--ink);
@@ -31,10 +32,14 @@ nav,
   display: flex;
   align-items: center;
 }
+main {
+  padding-top: var(--bar);
+}
 header {
   height: var(--bar);
   padding: 0 var(--pad);
-  position: sticky;
+  position: fixed;
+  inset-inline: 0;
   top: 0;
   z-index: 30;
   background: var(--paper);
@@ -42,11 +47,15 @@ header {
   font-weight: 800;
 }
 header.scrolled {
+  height: var(--compact-bar);
   box-shadow: 0 3px 14px #16151226;
 }
 header img {
   width: 150px;
   max-width: none;
+}
+header.scrolled img {
+  width: calc((var(--compact-bar) - 8px) * 1.5);
 }
 header > a:first-child {
   margin-right: auto;
@@ -282,6 +291,7 @@ footer a:hover {
 @media (min-width: 700px) {
   :root {
     --bar: 120px;
+    --compact-bar: 84px;
   }
   header img {
     width: 170px;
@@ -314,6 +324,7 @@ footer a:hover {
 @media (min-width: 980px) {
   :root {
     --bar: 142px;
+    --compact-bar: 92px;
   }
   header img {
     width: 200px;
@@ -335,6 +346,7 @@ footer a:hover {
 @media (max-height: 480px) {
   :root {
     --bar: 74px;
+    --compact-bar: 66px;
   }
   header img {
     width: 110px;
@@ -345,6 +357,9 @@ footer a:hover {
     scroll-behavior: smooth;
   }
   header {
-    transition: box-shadow 0.2s;
+    transition: height 0.2s, box-shadow 0.2s;
+  }
+  header img {
+    transition: width 0.2s;
   }
 }

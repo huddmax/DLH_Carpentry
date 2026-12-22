@@ -89,7 +89,7 @@ function Header() {
   const menu = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     function update() {
-      setScrolled(window.scrollY > 3);
+      setScrolled(window.scrollY > 48);
     }
     update();
     window.addEventListener("scroll", update);
@@ -299,25 +299,25 @@ export default function Home() {
               }
             }}
           >
-            <label>
+            <label htmlFor="quote-name">
               Name
-              <input />
+              <input id="quote-name" />
             </label>
-            <label>
+            <label htmlFor="quote-email">
               Email
-              <input inputMode="email" />
+              <input id="quote-email" inputMode="email" />
             </label>
-            <label>
+            <label htmlFor="quote-phone">
               Phone
-              <input type="tel" />
+              <input id="quote-phone" type="tel" />
             </label>
-            <label>
+            <label htmlFor="quote-location">
               Suburb or postcode
-              <input />
+              <input id="quote-location" />
             </label>
-            <label className="sm:col-span-2">
+            <label htmlFor="quote-type" className="sm:col-span-2">
               Project type
-              <select
+              <select id="quote-type"
                 value={type}
                 onChange={(e) => setType(e.target.value)}
               >
@@ -327,9 +327,9 @@ export default function Home() {
                 ))}
               </select>
             </label>
-            <label className="sm:col-span-2">
+            <label htmlFor="quote-details" className="sm:col-span-2">
               Project details
-              <textarea rows={4} />
+              <textarea id="quote-details" rows={4} />
             </label>
             <div className="sm:col-span-2">
               <button className="cta">
