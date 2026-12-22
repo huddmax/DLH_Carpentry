@@ -1,0 +1,4 @@
+# DLH Carpentry is a disposable/test project.
+# Codex runs without approval prompts or sandbox restrictions.
+approval_policy = "never"
+sandbox_mode = "danger-full-access"
