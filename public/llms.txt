@@ -1,0 +1,13 @@
+# DLH Carpentry
+
+> A demonstration website for an Australian carpentry business, exploring a proposed service catalogue, a concept portfolio and a sample quote-request experience.
+
+This is a prototype, not an authorised commercial website. The proposed services, business qualifications, service areas, contact details and project history are pending confirmation. No quote requests are transmitted or saved, and the demo cannot arrange urgent assistance. The portfolio's AI-generated concept images are not photographs of completed DLH projects.
+
+## Website sections
+
+- [Home](https://dlh-carpentry.vercel.app/): Overview of the DLH Carpentry website prototype.
+- [Our Services](https://dlh-carpentry.vercel.app/#services): Proposed categories include renovations, decks and outdoor living, general carpentry, repairs and maintenance, emergency repairs (subject to availability), and other projects. These categories are awaiting business approval.
+- [Our Work](https://dlh-carpentry.vercel.app/#work): Demonstration portfolio featuring clearly labelled concept images.
+- [About DLH](https://dlh-carpentry.vercel.app/#about): Introduction to the business; verified professional biography and project details are yet to be added.
+- [Contact and quote demo](https://dlh-carpentry.vercel.app/#contact): Demonstration interface for a future quote request, with no working submission or emergency contact service.
