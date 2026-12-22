@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import Confetti from "react-confetti";
 import { useEffect, useRef, useState } from "react";
 
 const links = ["Services", "Our Work", "About", "Contact"];
@@ -197,6 +198,20 @@ function Work() {
 export default function Home() {
   const [type, setType] = useState("");
   const [demo, setDemo] = useState(false);
+  const [burst, setBurst] = useState(0);
+
+  useEffect(() => {
+    if (!burst) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const stop = () => setBurst(0);
+    const timer = window.setTimeout(stop, 3000);
+    motion.addEventListener("change", stop);
+    return () => {
+      window.clearTimeout(timer);
+      motion.removeEventListener("change", stop);
+    };
+  }, [burst]);
+
   return (
     <div id="home">
       <Header />
@@ -276,34 +291,37 @@ export default function Home() {
             {/* Add confirmed business contact details here. */}
           </div>
           <form
+            noValidate
             autoComplete="off"
             className="grid sm:grid-cols-2 gap-5"
             onChange={() => setDemo(false)}
             onSubmit={(e) => {
               e.preventDefault();
               setDemo(true);
+              if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                setBurst((current) => current + 1);
+              }
             }}
           >
             <label>
               Name
-              <input required />
+              <input />
             </label>
             <label>
               Email
-              <input type="email" required />
+              <input inputMode="email" />
             </label>
             <label>
               Phone
-              <input type="tel" required />
+              <input type="tel" />
             </label>
             <label>
               Suburb or postcode
-              <input required />
+              <input />
             </label>
             <label className="sm:col-span-2">
               Project type
               <select
-                required
                 value={type}
                 onChange={(e) => setType(e.target.value)}
               >
@@ -315,11 +333,11 @@ export default function Home() {
             </label>
             <label className="sm:col-span-2">
               Project details
-              <textarea required rows={4} />
+              <textarea rows={4} />
             </label>
             <div className="sm:col-span-2">
               <button className="cta">
-                Try demo form <Icon />
+                Get a Quote <Icon />
               </button>
               <div role="status">
                 {demo && (
@@ -331,6 +349,20 @@ export default function Home() {
               </div>
             </div>
           </form>
+          {burst > 0 && (
+            <Confetti
+              key={burst}
+              aria-hidden="true"
+              width={window.innerWidth}
+              height={window.innerHeight}
+              style={{ position: "fixed", width: "100%", height: "100%", zIndex: 50 }}
+              numberOfPieces={450}
+              recycle={false}
+              tweenDuration={1500}
+              initialVelocityY={{ min: 1, max: 6 }}
+              colors={["#ab3823", "#202120", "#f8f6ef", "#d45c3c", "#bb885e"]}
+            />
+          )}
         </section>
       </main>
       <footer className="flex flex-wrap items-center justify-between gap-5">
