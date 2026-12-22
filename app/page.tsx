@@ -204,12 +204,8 @@ export default function Home() {
     if (!burst) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const stop = () => setBurst(0);
-    const timer = window.setTimeout(stop, 3000);
     motion.addEventListener("change", stop);
-    return () => {
-      window.clearTimeout(timer);
-      motion.removeEventListener("change", stop);
-    };
+    return () => motion.removeEventListener("change", stop);
   }, [burst]);
 
   return (
@@ -356,9 +352,10 @@ export default function Home() {
               width={window.innerWidth}
               height={window.innerHeight}
               style={{ position: "fixed", width: "100%", height: "100%", zIndex: 50 }}
-              numberOfPieces={450}
+              numberOfPieces={800}
               recycle={false}
-              tweenDuration={1500}
+              tweenDuration={6000}
+              onConfettiComplete={() => setBurst(0)}
               initialVelocityY={{ min: 1, max: 6 }}
               colors={["#ab3823", "#202120", "#f8f6ef", "#d45c3c", "#bb885e"]}
             />

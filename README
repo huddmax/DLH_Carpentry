@@ -18,8 +18,9 @@ Em celular, tablet e desktop, confira o cabeçalho ao rolar e os destinos dos
 links. Teste o menu com toque, teclado e Escape. Filtre a galeria e selecione
 Emergency Repairs. Confira a seleção no formulário. Teste campos vazios,
 email inválido e dados fictícios válidos. Get a Quote deve funcionar sem validação
-e reiniciar os confetes a cada clique. Confira a remoção após três segundos e
-a ausência de animação com movimento reduzido. A demonstração não envia nem salva dados.
+e reiniciar os confetes a cada clique. Confira a emissão de 800 partículas
+ao longo de seis segundos e a remoção do canvas quando a última sair da tela.
+Com movimento reduzido, confira que nenhum confete aparece. A demonstração não envia nem salva dados.
 
 Conteúdo
 ---------
