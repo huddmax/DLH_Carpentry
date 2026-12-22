@@ -25,6 +25,8 @@ Este repositório é um protótipo de site para a DLH Carpentry, uma empresa de 
 - Otimize imagens, carregamento e SEO básico; respeite preferências de movimento reduzido.
 - Não copie interfaces, marcas ou conteúdo de outros sites.
 
+- Use `public/brand/dlh-carpentry-logo.png` como logo e referência visual do protótipo. Preserve o PNG original em resolução integral; crie versões derivadas otimizadas para o site quando necessário. A identidade proposta ainda depende de aprovação da empresa.
+
 ## Conteúdo e privacidade
 
 - Não invente serviços, obras concluídas, avaliações, certificações, licenças, seguros, preços ou dados de contato.
